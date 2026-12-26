@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Synapse Runner — Founding Entry</title>
+  <style>
+    body{margin:0;background:#0b1322;color:#f1f5f9;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}
+    main{max-width:720px;width:96%;text-align:center}
+    canvas{width:100%;height:auto;border:1px solid #334155;border-radius:12px;background:#0f1b2d}
+    .hud{display:flex;justify-content:space-between;padding:8px 4px;font-family:monospace}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Synapse Runner</h1>
+    <div class="hud">
+      <span id="score" aria-live="polite">Score: 0</span>
+      <span>Arrows / WASD to steer neural packets</span>
+    </div>
+    <canvas id="arena" width="640" height="360" aria-label="Synapse Runner arcade game arena"></canvas>
+  </main>
+  <script>
+    (function(){
+      var c = document.getElementById("arena"), ctx = c.getContext("2d");
+      var scoreEl = document.getElementById("score");
+      var px = 320, py = 180, vx = 2.4, vy = 1.6, score = 0;
+      var tx = 140, ty = 110;
+      window.addEventListener("keydown", function(e){
+        if(e.key==="ArrowUp"||e.key==="w") vy=-3;
+        if(e.key==="ArrowDown"||e.key==="s") vy=3;
+        if(e.key==="ArrowLeft"||e.key==="a") vx=-3;
+        if(e.key==="ArrowRight"||e.key==="d") vx=3;
+      });
+      function tick(){
+        px = (px + vx + c.width) % c.width;
+        py = (py + vy + c.height) % c.height;
+        if(Math.hypot(px-tx, py-ty) < 22){
+          score += 10;
+          scoreEl.textContent = "Score: " + score;
+          tx = (tx * 73 + 97) % (c.width - 40) + 20;
+          ty = (ty * 41 + 53) % (c.height - 40) + 20;
+        }
+        ctx.fillStyle="#0f1b2d"; ctx.fillRect(0,0,c.width,c.height);
+        ctx.fillStyle="#e2553f"; ctx.beginPath(); ctx.arc(tx,ty,10,0,Math.PI*2); ctx.fill();
+        ctx.fillStyle="#38bdf8"; ctx.beginPath(); ctx.arc(px,py,12,0,Math.PI*2); ctx.fill();
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
