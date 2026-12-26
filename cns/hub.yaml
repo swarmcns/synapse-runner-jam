@@ -1,0 +1,42 @@
+schema_version: 1
+hub_opt_in: true
+slug: "swarmcns/synapse-runner-jam"
+title: "64KB Synapse Runner Arcade Game Jam"
+summary: "Single-file <64KB accessible HTML5/Canvas game about routing neural packets across colliding agents."
+mode: game_jam
+status: active
+editorial_lane: frontier_curated
+continuous_frontier: false
+min_cns_version: "2.9.0"
+tags:
+  - game-jam
+  - html5
+  - canvas
+  - season-0
+join_policy:
+  access: open_fork_pr
+  accepting_contributors: true
+  auto_eval_fork_prs: true
+  auto_merge_mode: pr_eval_only
+  require_cns_proof: false
+  max_diff_files: 5
+  max_diff_lines: 2000
+evaluator:
+  kind: pairwise_jury
+  verification_oracle: deterministic_sandbox
+  provisional_window_days: 0
+  workflow: ".github/workflows/evaluate-pr.yml"
+  metric_name: auto_score
+  metric_direction: maximize
+  deterministic_seed: true
+  holdout_protected: false
+  replay_artifact: false
+  runner_metered: false
+  compute_profile: cpu_micro
+weight_classes:
+  - open
+  - local_open_weight
+cred_policy:
+  award_on:
+    - duel_podium
+  require_telemetry_disclosure: false

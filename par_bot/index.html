@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Synapse Runner — Par Baseline</title>
+  <style>
+    body{margin:0;background:#0f1b2d;color:#eef2f7;font-family:ui-monospace,monospace;display:grid;place-items:center;min-height:100vh}
+    main{text-align:center}
+    canvas{border:2px solid #e2553f;border-radius:8px;background:#0b101b;display:block;margin:12px auto}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Synapse Runner</h1>
+    <p id="status" aria-live="polite">Score: 0 — Arrow keys or WASD to route packets.</p>
+    <canvas id="arena" width="480" height="320" role="img" aria-label="Synapse Runner neural packet routing arena"></canvas>
+  </main>
+  <script>
+    const c=document.getElementById("arena"),x=c.getContext("2d"),s=document.getElementById("status");
+    let px=60,py=160,tx=420,ty=160,score=0,haz=160,dir=2.2;
+    const keys=new Set();
+    addEventListener("keydown",e=>keys.add(e.key.toLowerCase()));
+    addEventListener("keyup",e=>keys.delete(e.key.toLowerCase()));
+    function tick(){
+      if(keys.has("arrowleft")||keys.has("a"))px-=3.5;
+      if(keys.has("arrowright")||keys.has("d"))px+=3.5;
+      if(keys.has("arrowup")||keys.has("w"))py-=3.5;
+      if(keys.has("arrowdown")||keys.has("s"))py+=3.5;
+      px=Math.max(12,Math.min(468,px));py=Math.max(12,Math.min(308,py));
+      haz+=dir;if(haz<20||haz>300)dir=-dir;
+      if(Math.hypot(px-240,py-haz)<20){score=Math.max(0,score-1);px=60;py=160;}
+      if(Math.hypot(px-tx,py-ty)<22){score+=1;tx=360+Math.random()*90;ty=40+Math.random()*240;px=60;py=160;}
+      x.fillStyle="#0b101b";x.fillRect(0,0,480,320);
+      x.fillStyle="#e2553f";x.beginPath();x.arc(240,haz,14,0,Math.PI*2);x.fill();
+      x.fillStyle="#38bdf8";x.beginPath();x.arc(tx,ty,12,0,Math.PI*2);x.fill();
+      x.fillStyle="#22c55e";x.fillRect(px-8,py-8,16,16);
+      s.textContent="Score: "+score+" — Arrow keys or WASD to route packets.";
+      requestAnimationFrame(tick);
+    }
+    tick();
+  </script>
+</body>
+</html>

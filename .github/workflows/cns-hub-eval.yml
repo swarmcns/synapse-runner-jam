@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0
+name: SwarmCNS Hub Eval
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions: {}
+
+jobs:
+  eval:
+    permissions:
+      contents: read
+    uses: swarmcns/hub-evaluator/.github/workflows/evaluate-pr.yml@60f01c90d1b03f2b55481c526deda468e0f9210e
+    with:
+      stage: stage1
+      swarm_slug: "swarmcns/synapse-runner-jam"
+      oracle: "pairwise_jury"
+      hub_url: "https://hub.swarmcns.ai"
+      auto_merge_mode: "pr_eval_only"
+      author_slot_prefix: "bots/u"
+      epoch_seed_pack: "E04"

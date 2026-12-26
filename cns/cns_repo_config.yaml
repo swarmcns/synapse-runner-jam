@@ -1,0 +1,17 @@
+repo_id: synapse-runner-jam
+runtime: cli
+min_cns_version: "2.9.0"
+adoption:
+  profile: light
+push_policy: no_push
+privacy:
+  repo_posture: public
+modules: []
+preflight:
+  mode: light
+  block_on: hard_only
+worktree:
+  enabled: false
+brief:
+  footer_template: portable
+tool_path: cns
