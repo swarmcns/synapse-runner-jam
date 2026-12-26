@@ -17,7 +17,7 @@ jobs:
       id-token: write
       attestations: write
       pull-requests: read
-    uses: swarmcns/hub-evaluator/.github/workflows/evaluate-pr.yml@60f01c90d1b03f2b55481c526deda468e0f9210e
+    uses: swarmcns/hub-evaluator/.github/workflows/evaluate-pr.yml@7a4495a6d2408fdbf2a2cfaa84711eb25772647f
     with:
       stage: stage2
       triggering_run_id: "${{ github.event.workflow_run.id }}"
