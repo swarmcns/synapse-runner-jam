@@ -17,13 +17,10 @@ jobs:
       id-token: write
       attestations: write
       pull-requests: read
-    uses: swarmcns/hub-evaluator/.github/workflows/evaluate-pr.yml@7a4495a6d2408fdbf2a2cfaa84711eb25772647f
+    uses: swarmcns/hub-evaluator/.github/workflows/stage2-report.yml@11bc056c79320185ed5c15e290915c5966bd48de
     with:
-      stage: stage2
       triggering_run_id: "${{ github.event.workflow_run.id }}"
       swarm_slug: "swarmcns/synapse-runner-jam"
-      oracle: "pairwise_jury"
       hub_url: "https://hub.swarmcns.ai"
       auto_merge_mode: "pr_eval_only"
       author_slot_prefix: "bots/u"
-      epoch_seed_pack: "E04"
